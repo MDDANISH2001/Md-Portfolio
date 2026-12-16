@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --color-space-950: #04050d;
+  --color-space-900: #070a1a;
+  --color-space-800: #0c1130;
+  --color-nova-400: #60a5fa;
+  --color-nova-500: #3b82f6;
+  --color-nova-600: #2563eb;
+  --color-aqua-300: #67e8f9;
+  --color-aqua-400: #22d3ee;
+  --color-nebula-400: #a78bfa;
+  --color-nebula-500: #8b5cf6;
+  --color-flare-400: #f472b6;
+  --color-flare-500: #ec4899;
+}
+
+/* ---- Base: only what Tailwind utilities can't express ---- */
+html {
+  background: var(--color-space-950);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  /* no background here: it would paint over the fixed -z-10 cosmic layer */
+  @apply font-sans text-slate-300 antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-aqua-400) 35%, transparent);
+  color: white;
+}
+
+/*
+ * No visible scrollbars anywhere — scrolling (wheel, touch, keyboard) still works.
+ * The scroll-progress ring around the menu button replaces the scrollbar as the position cue.
+ * Plain CSS on purpose: Tailwind has no utility for scrollbar pseudo-elements.
+ */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-aqua-400);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Animated gradient text, used for names & highlights */
+@utility text-cosmic {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-aqua-300) 0%,
+    var(--color-nova-400) 30%,
+    var(--color-nebula-400) 60%,
+    var(--color-flare-400) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Subtle film grain over everything — sells the "cosmic" depth */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
